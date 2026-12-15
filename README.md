@@ -13,9 +13,19 @@ Versiunea curentă: **2.2.0** · Android 8.0+ (minSdk 26, targetSdk 35) · pache
 SHA-256: `a3a1272adc146920d7334122e20952debf943ffcf84b13988d4a0ca8afcf46f5`
 (verifici cu `sha256sum Vault-2.2.0.apk`; amprenta e și în [`apk/SHA256SUMS.txt`](apk/SHA256SUMS.txt)).
 
-APK-ul este semnat cu o cheie de dezvoltare (debug), deci Android îl poate trata ca pe o aplicație de test.
-Dacă o versiune viitoare va fi semnată cu o cheie de release, va trebui să dezinstalezi această versiune înainte
-(**exportă întâi un backup criptat**: dezinstalarea șterge seiful).
+APK-ul 2.2.0 este semnat cu o cheie de dezvoltare (debug). **De la 2.2.1, Vault este semnat cu cheia de release a autorului.**
+
+### Ai instalat 2.2.0 sau mai veche? Fă backup, apoi dezinstalează o singură dată
+Android acceptă o actualizare doar dacă e semnată cu aceeași cheie ca aplicația instalată. Versiunile până la 2.2.0
+erau semnate cu o cheie debug, iar 2.2.1 cu cheia de release, deci actualizarea directă dă eroarea
+„Aplicația nu a fost instalată” / „pachetul intră în conflict”. **Dezinstalarea șterge seiful**, deci respectă ordinea:
+1. în Vault 2.2.0: Setări › **Exportă backup JSON criptat**, alege o parolă pentru backup și salvează fișierul (de ex. în Download);
+2. așteaptă mesajul că backup-ul a fost salvat și verificat, apoi notează parola backup-ului și parola principală a seifului;
+3. dezinstalează Vault (Setări › Aplicații › Vault › Dezinstalează);
+4. instalează 2.2.1 (în Obtainium: șterge Vault din listă și adaugă-l din nou);
+5. în Vault 2.2.1: **Importă backup JSON criptat** (la primul ecran sau din Setări), apoi reactivează Vault la Setări Android › Autofill și deblocarea biometrică.
+
+De aici încolo, toate actualizările se instalează normal, peste versiunea existentă, fără să pierzi date.
 
 ## Ce face
 | Funcție | Cum funcționează |
@@ -81,6 +91,10 @@ encrypted with Argon2id + AES-256-GCM. No account, no cloud, no analytics, and t
   "Unlock Vault" when locked and "Pick from Vault" when nothing matches.
 - **Import / backup:** CSV import from Bitwarden, Chrome/Edge, Firefox, 1Password, LastPass, KeePass; encrypted JSON backups.
 - **Screen protection:** screenshot blocking, hidden Recents preview, auto-lock, unlock throttling.
+
+**Signing:** from 2.2.1 Vault is signed with the author's release key. If you have 2.2.0 or older (debug-signed),
+export an encrypted backup first, uninstall once (this erases the vault), install 2.2.1 and import the backup.
+Later updates install normally.
 
 **Download:** [Vault-2.2.0.apk](https://github.com/BIV9925/VAULT/raw/main/apk/Vault-2.2.0.apk) (debug-signed), SHA-256 `a3a1272adc146920d7334122e20952debf943ffcf84b13988d4a0ca8afcf46f5`.
 

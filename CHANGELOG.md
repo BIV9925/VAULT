@@ -2,6 +2,10 @@
 
 Versiunile sunt trecute de la cea mai nouă la cea mai veche.
 
+## 2.2.1 (versionCode 5)
+- **Semnat cu cheia de release a autorului**, nu cu cheia debug. Cine are 2.2.0 sau mai veche trebuie să exporte un backup criptat, să dezinstaleze o singură dată și să importe backup-ul (vezi README); actualizările următoare se instalează normal.
+- `build.sh` folosește automat cheia din `~/chei/vault-release.jks`, cere parola la tastatură, o trimite lui `apksigner` prin mediu (nu în linia de comandă) și refuză o cheie „release” care e de fapt cheia debug. Parola implicită `android` se folosește doar pentru cheile debug.
+
 ## 2.2.0 (versionCode 4)
 - Numărul versiunii apare în APK (`versionName` / `versionCode`) și jos, în Setări.
 - **„Alege din Vault”:** dacă nicio autentificare nu se potrivește cu site-ul sau aplicația, poți alege manual dintr-o listă cu căutare.

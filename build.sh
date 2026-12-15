@@ -22,10 +22,6 @@ if [[ -z "$AAPT2" ]]; then
   done
 fi
 
-# Keystore passwords: default to the Android debug-key convention, override with KS_PASS / KEY_PASS if you changed them.
-KS_PASS="${KS_PASS:-android}"
-KEY_PASS="${KEY_PASS:-$KS_PASS}"
-
 for tool in javac zip; do
   if ! command -v "$tool" >/dev/null 2>&1; then
     echo "Missing required tool: $tool  (install with: apt install -y default-jdk-headless zip)" >&2
@@ -130,21 +126,48 @@ cp build/resources.ap_ build/apk/Vault-unsigned.apk
   zip -q -r ../apk/Vault-unsigned.apk ./*.dex
 )
 
-# The signing keystore is never stored in the repository. Default location: build/vault-debug.keystore
-# (build/ is ignored by git), or point VAULT_KEYSTORE to it.
-KEYSTORE="${VAULT_KEYSTORE:-build/vault-debug.keystore}"
+# Signing key: never stored in the repository.
+#  - VAULT_KEYSTORE=/path/to/key, otherwise ~/chei/vault-release.jks (your release key), otherwise build/vault-debug.keystore
+#  - password: KS_PASS (optional); otherwise it is asked on the keyboard (hidden). Debug keystores default to "android".
+#  - alias: VAULT_KEY_ALIAS (optional; not needed when the keystore holds one key)
+KEYSTORE="${VAULT_KEYSTORE:-}"
+if [[ -z "$KEYSTORE" ]]; then
+  if [[ -f "$HOME/chei/vault-release.jks" ]]; then KEYSTORE="$HOME/chei/vault-release.jks"; else KEYSTORE="build/vault-debug.keystore"; fi
+fi
 if [[ ! -f "$KEYSTORE" ]]; then
   echo "ERROR: Vault signing keystore not found: $KEYSTORE" >&2
-  echo "Copy your existing vault-debug.keystore there, or set VAULT_KEYSTORE=/path/to/it (see BUILD.md)." >&2
+  echo "Create your release key in ~/chei/vault-release.jks, or set VAULT_KEYSTORE=/path/to/it (see BUILD.md)." >&2
   echo "A new key is NOT generated automatically because it would prevent updating the installed app." >&2
   exit 1
 fi
+IS_DEBUG_KS=0
+[[ "$(basename "$KEYSTORE")" == *debug* ]] && IS_DEBUG_KS=1
+if [[ -z "${KS_PASS:-}" ]]; then
+  if [[ "$IS_DEBUG_KS" == 1 ]]; then KS_PASS=android
+  else read -r -s -p "Parola cheii Vault ($KEYSTORE): " KS_PASS; echo; fi
+fi
+KEY_PASS="${KEY_PASS:-$KS_PASS}"
+# Passwords go to apksigner through the environment, not the command line (other processes can read that).
+export VAULT_SIGN_KS_PASS="$KS_PASS" VAULT_SIGN_KEY_PASS="$KEY_PASS"
+ALIAS_ARGS=()
+[[ -n "${VAULT_KEY_ALIAS:-}" ]] && ALIAS_ARGS=(--ks-key-alias "$VAULT_KEY_ALIAS")
+echo "Signing with: $KEYSTORE"
 
 "$ZIPALIGN" -f 4 build/apk/Vault-unsigned.apk build/apk/Vault-aligned.apk
-"$ZIPALIGN" -c -v 4 build/apk/Vault-aligned.apk
-"$APKSIGNER" sign --ks "$KEYSTORE" --ks-pass "pass:$KS_PASS" --key-pass "pass:$KEY_PASS" \
-  --out "$OUT_APK" build/apk/Vault-aligned.apk
-"$APKSIGNER" verify --verbose "$OUT_APK"
-
+"$ZIPALIGN" -c 4 build/apk/Vault-aligned.apk
+"$APKSIGNER" sign --ks "$KEYSTORE" --ks-pass env:VAULT_SIGN_KS_PASS --key-pass env:VAULT_SIGN_KEY_PASS \
+  "${ALIAS_ARGS[@]}" --out "$OUT_APK" build/apk/Vault-aligned.apk \
+  || { echo "ERROR: signing failed (wrong password or alias?)." >&2; exit 1; }
+unset VAULT_SIGN_KS_PASS VAULT_SIGN_KEY_PASS KS_PASS KEY_PASS
+"$APKSIGNER" verify "$OUT_APK"
+CERTS="$("$APKSIGNER" verify --print-certs "$OUT_APK")"
+echo "$CERTS" | grep -E "certificate (DN|SHA-256 digest)" || true
+if grep -q "CN=Android Debug" <<<"$CERTS"; then
+  if [[ "$IS_DEBUG_KS" == 1 ]]; then
+    echo "WARNING: this APK is signed with a DEBUG key. Use it only for tests, do NOT publish it."
+  else
+    echo "ERROR: $KEYSTORE contains an Android DEBUG key. Do not publish this APK." >&2; exit 1
+  fi
+fi
 echo
 echo "Build complete: $ROOT/$OUT_APK"
