@@ -5,17 +5,28 @@
 Vault păstrează parolele, notele securizate și codurile 2FA **doar pe telefon**, criptate.
 Nu are cont, nu are cloud, nu are statistici și **nu are permisiunea INTERNET**: aplicația nu poate trimite nimic nicăieri.
 
-Versiunea curentă: **2.2.0** · Android 8.0+ (minSdk 26, targetSdk 35) · pachet `com.vault.offline`
+Versiunea curentă: **2.2.1** · Android 8.0+ (minSdk 26, targetSdk 35) · pachet `com.vault.offline`
 
 ## Descărcare
-**[Vault-2.2.0.apk](https://github.com/BIV9925/VAULT/raw/main/apk/Vault-2.2.0.apk)** · pachet `com.vault.offline`, versiunea 2.2.0
+**[Vault-2.2.1.apk](https://github.com/BIV9925/VAULT/raw/main/apk/Vault-2.2.1.apk)** · pachet `com.vault.offline`, versiunea 2.2.1
 
-SHA-256: `a3a1272adc146920d7334122e20952debf943ffcf84b13988d4a0ca8afcf46f5`
-(verifici cu `sha256sum Vault-2.2.0.apk`; amprenta e și în [`apk/SHA256SUMS.txt`](apk/SHA256SUMS.txt)).
+SHA-256: `b03ff57c689f291edfbeb9cc80817a4a0f8d7e31ff4602c09851d066f6c4efd1`
+(verifici cu `sha256sum Vault-2.2.1.apk`; amprenta e și în [`apk/SHA256SUMS.txt`](apk/SHA256SUMS.txt)).
 
-APK-ul este semnat cu o cheie de dezvoltare (debug), deci Android îl poate trata ca pe o aplicație de test.
-Dacă o versiune viitoare va fi semnată cu o cheie de release, va trebui să dezinstalezi această versiune înainte
-(**exportă întâi un backup criptat**: dezinstalarea șterge seiful).
+APK-ul este semnat cu cheia de release a autorului (certificat `CN=Vault, O=BIV9925`, SHA-256 `47:65:DE:81:E8:1B:32:79:B9:C2:31:2E:29:87:AB:AF:36:4A:7E:D6:14:F4:96:9F:06:9D:18:EB:AD:01:43:E5`).
+Versiunile până la 2.2.0 erau semnate cu o cheie de dezvoltare (debug).
+
+### Ai instalat 2.2.0 sau mai veche? Fă backup, apoi dezinstalează o singură dată
+Android acceptă o actualizare doar dacă e semnată cu aceeași cheie ca aplicația instalată. Versiunile până la 2.2.0
+erau semnate cu o cheie debug, iar 2.2.1 cu cheia de release, deci actualizarea directă dă eroarea
+„Aplicația nu a fost instalată” / „pachetul intră în conflict”. **Dezinstalarea șterge seiful**, deci respectă ordinea:
+1. în Vault 2.2.0: Setări › **Exportă backup JSON criptat**, alege o parolă pentru backup și salvează fișierul (de ex. în Download);
+2. așteaptă mesajul că backup-ul a fost salvat și verificat, apoi notează parola backup-ului și parola principală a seifului;
+3. dezinstalează Vault (Setări › Aplicații › Vault › Dezinstalează);
+4. instalează 2.2.1 (în Obtainium: șterge Vault din listă și adaugă-l din nou);
+5. în Vault 2.2.1: **Importă backup JSON criptat** (la primul ecran sau din Setări), apoi reactivează Vault la Setări Android › Autofill și deblocarea biometrică.
+
+De aici încolo, toate actualizările se instalează normal, peste versiunea existentă, fără să pierzi date.
 
 ## Ce face
 | Funcție | Cum funcționează |
@@ -82,7 +93,11 @@ encrypted with Argon2id + AES-256-GCM. No account, no cloud, no analytics, and t
 - **Import / backup:** CSV import from Bitwarden, Chrome/Edge, Firefox, 1Password, LastPass, KeePass; encrypted JSON backups.
 - **Screen protection:** screenshot blocking, hidden Recents preview, auto-lock, unlock throttling.
 
-**Download:** [Vault-2.2.0.apk](https://github.com/BIV9925/VAULT/raw/main/apk/Vault-2.2.0.apk) (debug-signed), SHA-256 `a3a1272adc146920d7334122e20952debf943ffcf84b13988d4a0ca8afcf46f5`.
+**Signing:** from 2.2.1 Vault is signed with the author's release key. If you have 2.2.0 or older (debug-signed),
+export an encrypted backup first, uninstall once (this erases the vault), install 2.2.1 and import the backup.
+Later updates install normally.
+
+**Download:** [Vault-2.2.1.apk](https://github.com/BIV9925/VAULT/raw/main/apk/Vault-2.2.1.apk) (release-signed), SHA-256 `b03ff57c689f291edfbeb9cc80817a4a0f8d7e31ff4602c09851d066f6c4efd1`.
 
 **Build:** `bash build.sh` in Termux/Debian (JDK, Android SDK platform 36, build-tools 36, ARM64 AAPT2). Details in [BUILD.md](BUILD.md) (Romanian).
 
