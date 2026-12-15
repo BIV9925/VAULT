@@ -21,12 +21,16 @@ Android acceptă o actualizare doar dacă e semnată cu aceeași cheie ca aplica
 erau semnate cu o cheie debug, iar 2.2.1 cu cheia de release, deci actualizarea directă dă eroarea
 „Aplicația nu a fost instalată” / „pachetul intră în conflict”. **Dezinstalarea șterge seiful**, deci respectă ordinea:
 1. în Vault 2.2.0: Setări › **Exportă backup JSON criptat**, alege o parolă pentru backup și salvează fișierul (de ex. în Download);
-2. așteaptă mesajul că backup-ul a fost salvat și verificat, apoi notează parola backup-ului și parola principală a seifului;
+2. așteaptă mesajul că backup-ul a fost salvat și verificat, apoi notează parola backup-ului și parola principală a seifului.
+   **Restaurarea cere ambele parole.** Dacă parola principală e salvată doar în Vault, deschide intrarea și scrie-o pe hârtie acum, înainte de pasul 3;
 3. dezinstalează Vault (Setări › Aplicații › Vault › Dezinstalează);
 4. instalează 2.2.1 (în Obtainium: șterge Vault din listă și adaugă-l din nou);
 5. în Vault 2.2.1: **Importă backup JSON criptat** (la primul ecran sau din Setări), apoi reactivează Vault la Setări Android › Autofill și deblocarea biometrică.
 
 De aici încolo, toate actualizările se instalează normal, peste versiunea existentă, fără să pierzi date.
+
+> **Parola principală nu se poate recupera.** Nu o păstra doar în Vault: scrie-o pe hârtie, ținută acasă.
+> Fără ea, nici seiful, nici backup-ul nu mai pot fi deschise (nu există „ușă din spate”).
 
 ## Ce face
 | Funcție | Cum funcționează |
