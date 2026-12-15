@@ -8,7 +8,10 @@ Nu are cont, nu are cloud, nu are statistici și **nu are permisiunea INTERNET**
 Versiunea curentă: **2.2.0** · Android 8.0+ (minSdk 26, targetSdk 35) · pachet `com.vault.offline`
 
 ## Descărcare
-APK-ul versiunii 2.2.0 va fi pus în folderul [`apk/`](apk/), împreună cu amprenta SHA-256 în `apk/SHA256SUMS.txt`.
+**[Vault-2.2.0.apk](https://github.com/BIV9925/VAULT/raw/main/apk/Vault-2.2.0.apk)** · pachet `com.vault.offline`, versiunea 2.2.0
+
+SHA-256: `a3a1272adc146920d7334122e20952debf943ffcf84b13988d4a0ca8afcf46f5`
+(verifici cu `sha256sum Vault-2.2.0.apk`; amprenta e și în [`apk/SHA256SUMS.txt`](apk/SHA256SUMS.txt)).
 
 APK-ul este semnat cu o cheie de dezvoltare (debug), deci Android îl poate trata ca pe o aplicație de test.
 Dacă o versiune viitoare va fi semnată cu o cheie de release, va trebui să dezinstalezi această versiune înainte
@@ -79,7 +82,7 @@ encrypted with Argon2id + AES-256-GCM. No account, no cloud, no analytics, and t
 - **Import / backup:** CSV import from Bitwarden, Chrome/Edge, Firefox, 1Password, LastPass, KeePass; encrypted JSON backups.
 - **Screen protection:** screenshot blocking, hidden Recents preview, auto-lock, unlock throttling.
 
-**Download:** the 2.2.0 APK (debug-signed) will be placed in [`apk/`](apk/) with its SHA-256 in `apk/SHA256SUMS.txt`.
+**Download:** [Vault-2.2.0.apk](https://github.com/BIV9925/VAULT/raw/main/apk/Vault-2.2.0.apk) (debug-signed), SHA-256 `a3a1272adc146920d7334122e20952debf943ffcf84b13988d4a0ca8afcf46f5`.
 
 **Build:** `bash build.sh` in Termux/Debian (JDK, Android SDK platform 36, build-tools 36, ARM64 AAPT2). Details in [BUILD.md](BUILD.md) (Romanian).
 
