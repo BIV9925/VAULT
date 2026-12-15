@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="AppTheme" parent="android:style/Theme.Material.NoActionBar">
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:colorAccent">#B9A8FF</item>
+        <item name="android:statusBarColor">#14131C</item>
+        <item name="android:navigationBarColor">#14131C</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowBackground">#14131C</item>
+    </style>
+
+    <!-- Dialogs follow the in-app Light/Dark choice (picked in code). -->
+    <style name="VaultDialogLight" parent="android:style/Theme.Material.Light.Dialog.Alert">
+        <item name="android:colorAccent">#5B3BE0</item>
+        <item name="android:colorBackground">#FFFFFF</item>
+        <item name="android:colorBackgroundFloating">#FFFFFF</item>
+        <item name="android:textColorPrimary">#1B1A24</item>
+        <item name="android:textColorSecondary">#6A6779</item>
+    </style>
+    <style name="VaultDialogDark" parent="android:style/Theme.Material.Dialog.Alert">
+        <item name="android:colorAccent">#B9A8FF</item>
+        <item name="android:colorBackground">#1E1D29</item>
+        <item name="android:colorBackgroundFloating">#1E1D29</item>
+        <item name="android:textColorPrimary">#F3F2F8</item>
+        <item name="android:textColorSecondary">#A29FB5</item>
+    </style>
+
+    <!-- Bottom sheet: transparent window, content draws its own rounded card. -->
+    <style name="VaultSheet" parent="android:style/Theme.Material.Dialog.NoActionBar">
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowIsFloating">true</item>
+        <item name="android:windowMinWidthMajor">100%</item>
+        <item name="android:windowMinWidthMinor">100%</item>
+        <item name="android:windowAnimationStyle">@android:style/Animation.InputMethod</item>
+        <item name="android:backgroundDimEnabled">true</item>
+        <item name="android:windowNoTitle">true</item>
+    </style>
+</resources>

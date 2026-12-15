@@ -1,0 +1,40 @@
+# Build output
+build/
+dist/
+*.apk
+*.aab
+*.ap_
+*.dex
+*.class
+
+# Third-party jar: downloaded by build.sh from Maven Central (SHA-256 checked)
+libs/
+
+# Local machine configuration (paths to SDK, never commit)
+local.properties
+
+# Signing keys and secrets: never commit
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.pem
+*.key
+keystore.properties
+signing.properties
+.env
+*.env
+
+# Vault backups / CSV exports must never end up here
+*-backup.json
+*.csv
+
+# IDE / OS
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
+
+# APK-urile publicate oficial stau în apk/
+!apk/*.apk
